@@ -1,0 +1,3 @@
+#git bata exclude garna laii
+/node_modules/*
+.env
