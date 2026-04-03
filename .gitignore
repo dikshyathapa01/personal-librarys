@@ -1,3 +1,4 @@
 #git bata exclude garna laii
 /node_modules/*
 .env
+/src/generated/prisma

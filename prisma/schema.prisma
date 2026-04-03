@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              Int        @id @default(autoincrement())
+  name            String
+  email           String     @unique
+  password        String
+  role            UserRole[]
+  phone_number    String?
+  profile_picture String?
+  notes           Note[]
+  userReads       UserRead[]
+}
+
+model Books {
+  id             Int            @id @default(autoincrement())
+  title          String
+  pages          Int
+  published_date DateTime
+  Blurb          String
+  cover_image    String?
+  genresId       Int
+  BooksAuthors   BooksAuthors[]
+  UserReads      UserRead[]
+  Genre          Genres         @relation(fields: [genresId], references: [id])
+}
+
+model Genres {
+  id    Int     @id @default(autoincrement())
+  name  String
+  Books Books[]
+}
+
+model Authors {
+  id           Int            @id @default(autoincrement())
+  name         String
+  bio          String?
+  BooksAuthors BooksAuthors[]
+}
+
+model BooksAuthors {
+  id        Int     @id @default(autoincrement())
+  booksId   Int
+  authorsId Int
+  Books     Books   @relation(fields: [booksId], references: [id])
+  Authors   Authors @relation(fields: [authorsId], references: [id])
+}
+
+model UserRead {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  bookId       Int
+  status       String
+  review       String?
+  favorites    String
+  summary      String?
+  current_page Int
+  reading_goal DateTime
+  rating       Int?
+  User         User     @relation(fields: [userId], references: [id])
+  Books        Books    @relation(fields: [bookId], references: [id])
+}
+
+model Note {
+  id      Int    @id @default(autoincrement())
+  content String
+  userId  Int
+  User    User   @relation(fields: [userId], references: [id])
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  USER
+}
